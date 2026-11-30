@@ -203,6 +203,82 @@ local function widen_panel(body)
     widen_world_panels()
 end
 
+-- Fast path: native population calls UniformGridSlot:SetColumn/SetRow. Recompute
+-- the whole grid after each new child so the first rendered frame already has
+-- the wide layout (no visible snap). The 500 ms poll below stays as a fallback.
+local hook_seen = false
+local last_children = {}
+
+local function relayout_grid(grid)
+    if not valid(grid) then return end
+    local okn, n = pcall(function() return grid:GetChildrenCount() end)
+    if not okn or type(n) ~= "number" or n <= 0 then return end
+    local cols = columns_for(n)
+    for i = 0, n - 1 do
+        local okc, child = pcall(function() return grid:GetChildAt(i) end)
+        if okc and valid(child) then
+            local slot = child.Slot
+            if valid(slot) then
+                pcall(function() slot.Column = i % cols end)
+                pcall(function() slot.Row = math.floor(i / cols) end)
+            end
+        end
+    end
+end
+
+local function on_slot_layout(Context)
+    local slot = nil
+    pcall(function() slot = Context:get() end)
+    if not valid(slot) then return end
+    local parent = nil
+    pcall(function() parent = slot.Parent end)
+    if not valid(parent) then return end
+
+    local tree = nil
+    pcall(function() tree = parent:GetOuter() end)
+    local owner = nil
+    pcall(function() owner = tree:GetOuter() end)
+    local cls = ""
+    if valid(owner) then pcall(function() cls = owner:GetClass():GetFName():ToString() end) end
+    if type(cls) ~= "string" or not string.find(cls, "WorldActorInventory_InventoryBody") then return end
+
+    local addr = tostring(parent:GetAddress())
+    local okn, n = pcall(function() return parent:GetChildrenCount() end)
+    if okn and type(n) == "number" then
+        if last_children[addr] == n then return end
+        last_children[addr] = n
+    end
+    relayout_grid(parent)
+    if not hook_seen then
+        hook_seen = true
+        widen_world_panels()
+        say("slot layout hook active")
+    end
+end
+
+for _, path in ipairs({
+    "/Script/UMG.UniformGridSlot:SetColumn",
+    "/Script/UMG.UniformGridSlot:SetRow",
+}) do
+    pcall(function() RegisterHook(path, function() end, on_slot_layout) end)
+end
+
+-- One-time function list, useful if the hook never fires.
+pcall(function()
+    local cls = StaticFindObject("/Script/Dominion.WorldActorInventoryBodyBase")
+    if valid(cls) then
+        pcall(function()
+            cls:ForEachFunction(function(fn)
+                local name = ""
+                pcall(function() name = fn:GetFName():ToString() end)
+                if type(name) == "string" and name ~= "" and string.find(string.lower(name), "slot") then
+                    say("fn %s", name)
+                end
+            end)
+        end)
+    end
+end)
+
 local function find_bodies()
     local seen, result = {}, {}
     local classes = {
