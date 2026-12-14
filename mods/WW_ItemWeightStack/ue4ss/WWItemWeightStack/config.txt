@@ -1,0 +1,8 @@
+# WW_ItemWeightStack - experimental, disabled by default.
+# Turn on only after testing on a copied world.
+Enabled = false
+WeightMultiplier = 0.25
+StackMultiplier = 10.0
+MaxStackCap = 9999
+SkipUnstackable = true
+Verbose = false

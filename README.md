@@ -28,7 +28,8 @@ without shipping cooked Unreal assets.
 | Loot Sliders (1:1 function + UI) | `WW_LootSliders` | ported, untested |
 | Enemy HP numbers + weaknesses | `WW_EnemyHP` | ported, untested |
 | Move while casting (approved PAK) | `WW_MoveCasting` | ported, untested |
-| Stack & weight | — | next |
+| Difficulty unlocks (stamina/teleport sliders) | `WW_DifficultyUnlock` | ported, untested |
+| Stack & weight | `WW_ItemWeightStack` | scaffolded, off |
 | Wider Humidify / Compost area | — | phase 2 (needs Lua) |
 | Level-scaled runecrafting yields | — | phase 2 (needs runtime hook) |
 | Per-item weight overrides | — | planned (data-only) |

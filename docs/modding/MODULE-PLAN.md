@@ -66,14 +66,14 @@ wrapped in `pcall`; a module that fails 3 times disables for the session.
 
 | Reference | New module | Mechanism | Priority |
 | --- | --- | --- | --- |
-| Chest Finder | `WW_ChestFinder` | Overlay tint + optional beam/label; per-tier colors; brighter | 1 |
-| Loot Sliders | `WW_LootSliders` | Live `DT_LootDropTable` scaling + custom UMG slider panel | 2 |
-| Enemy HP Numbers | `WW_EnemyHP` | Health attributes + bar text + weakness icons | 3 |
+| Chest Finder | `WW_ChestFinder` | Overlay tint + optional beam/label; per-tier colors; brighter | done (untested) |
+| Loot Sliders | `WW_LootSliders` | Live `DT_LootDropTable` scaling + custom UMG slider panel | done (untested) |
+| Enemy HP Numbers | `WW_EnemyHP` | Health attributes + bar text + weakness icons | done (untested) |
 | No Building Stability | `WW_NoBuildingStability` | DA: `PlayerAdjustable=AllModes`, changeable after creation | 1 |
-| No Teleport Costs | `WW_DifficultyUnlock` | DA sliders to `AllModes`, max value | 1 |
-| Stamina Modifier | `WW_DifficultyUnlock` | Same DA pattern (max 100×) | 1 |
-| Move While Using Magic | `WW_MoveCasting` | Remove/disable `StopStrafing` on spell data | 4 |
-| Stack and Weight | `WW_ItemWeightStack` | Per-item weight/stack config; do not reuse stale pak | 4 |
+| No Teleport Costs | `WW_DifficultyUnlock` | DA sliders to `AllModes`, max value | done (untested) |
+| Stamina Modifier | `WW_DifficultyUnlock` | Same DA pattern (max 100×) | done (untested) |
+| Move While Using Magic | `WW_MoveCasting` | Approved PAK (local-only binaries) | done (untested) |
+| Stack and Weight | `WW_ItemWeightStack` | Per-item weight/stack config; do not reuse stale pak | scaffolded (off) |
 | Yield Sliders | `WW_YieldSliders` | Gathering/station multipliers + UI | 5 |
 | XP Slider | `WW_XPSliders` | Read real XP, award delta via XP event rows | 5 |
 | Additional Storage | existing `WW_Storage` | Counts + UI re-column | done |

@@ -1,0 +1,17 @@
+// WyrmWoodWilds - unlocked difficulty sliders.
+// Matches the approved "Stamina Modifier" and "No Teleport Costs" PAKs exactly:
+// both settings become adjustable in every world; stamina's slider max is 100x.
+{
+  "/Game/Gameplay/DifficultySettings/Player/DA_DifficultySetting_PlayerStaminaScale.DA_DifficultySetting_PlayerStaminaScale": {
+    "PlayerAdjustable": "EWorldSettingUserAdjustability::AllModes",
+    "FrontEndSliderData": {
+      "MinValue": 0.5,
+      "MaxValue": 100.0,
+      "AmountGamepadSteps": 25,
+      "Postfix": "x"
+    }
+  },
+  "/Game/Gameplay/DifficultySettings/Player/DA_DifficultySetting_TeleportationCostScale.DA_DifficultySetting_TeleportationCostScale": {
+    "PlayerAdjustable": "EWorldSettingUserAdjustability::AllModes"
+  }
+}
