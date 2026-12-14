@@ -99,5 +99,6 @@ integration once the data-only mods are verified.
 ## Credits
 
 - RuneSchema by the RSDW Modding Community (MIT)
+- Reference mods by Maxxfilth and the approved authors; see [`NOTICE.md`](NOTICE.md)
 - UE4SS by the UE4SS team (MIT)
 - Dragonwilds UE4SS packaging by MichaelRyan2319
