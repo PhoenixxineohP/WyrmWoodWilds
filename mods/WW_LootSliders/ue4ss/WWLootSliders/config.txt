@@ -1,0 +1,30 @@
+# Loot Sliders - settings
+#
+# Edit, then restart the game (or press Esc > LOOT DROPS in game and drag the sliders).
+# Lines starting with # are ignored.
+
+# How many items creatures drop. 2.0 = double. 1.0 = vanilla.
+Multiplier = 2.0
+
+# Chance for drops that are not guaranteed (a 25% fang becomes 50% at 2.0). Never goes above 100%.
+ChanceMultiplier = 1.0
+
+# true = never multiply quest items, keys and boss heads
+SkipQuestItems = true
+
+# Mount unlocks are normally left alone. true = the drop CHANCE slider also applies to mount drops.
+# Their amount is never changed, one unlock is one mount. Gear and other unlocks stay untouched.
+IncludeMounts = false
+
+# Same thing for vestige weapon unlocks. true = the drop CHANCE slider also applies to them.
+# Their amount is never changed either, one unlock is one vestige.
+IncludeVestiges = false
+
+# true = add LOOT DROPS to the pause menu (Esc), false = leave the pause menu alone
+ShowInPauseMenu = true
+
+# Optional shortcut key for the slider panel. none = no shortcut
+MenuKey = none
+
+# true = log every table change to UE4SS.log
+Verbose = false

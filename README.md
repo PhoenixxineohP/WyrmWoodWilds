@@ -25,9 +25,10 @@ without shipping cooked Unreal assets.
 | Chest Finder (per-tier colors, brighter, optional beam/text) | `WW_ChestFinder` | ready to test |
 | Native No Building Stability toggle in every world | `WW_NoBuildingStability` | ready to test |
 | Raid pacing / raid pause (default 25%) | `WW_RaidPace` | testing |
-| Loot Sliders (1:1 function + UI) | `WW_LootSliders` | next |
-| Enemy HP numbers + weaknesses | `WW_EnemyHP` | next |
-| Move while casting / stack & weight | — | next |
+| Loot Sliders (1:1 function + UI) | `WW_LootSliders` | ported, untested |
+| Enemy HP numbers + weaknesses | `WW_EnemyHP` | ported, untested |
+| Move while casting (approved PAK) | `WW_MoveCasting` | ported, untested |
+| Stack & weight | — | next |
 | Wider Humidify / Compost area | — | phase 2 (needs Lua) |
 | Level-scaled runecrafting yields | — | phase 2 (needs runtime hook) |
 | Per-item weight overrides | — | planned (data-only) |

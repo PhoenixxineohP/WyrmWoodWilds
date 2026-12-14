@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 reference/approved-mods/_archives/
 reference/approved-mods/extracted/
+mods/WW_MoveCasting/paks/*.pak
+mods/WW_MoveCasting/paks/*.ucas
+mods/WW_MoveCasting/paks/*.utoc

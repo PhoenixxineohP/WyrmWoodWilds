@@ -33,6 +33,8 @@ PAKs because they patch reflected fields and report rejections.
   run on 3–20 s timers, never per tick. One query covers subclasses
   (`FindAllOf("AiHealthBarComponent")` finds `BP_AiHealthBarComponent_C`).
 - `os.clock()` is the timer source. `collectgarbage("count")` is used in debug.
+- Lua 5.4 loop variables are **const**: `for line in f:lines() do line = ... end`
+  fails at compile time. Copy to a new local (`local line = raw_line:gsub(...)`).
 
 ## 3. Object handles, validity, OUT parameters
 
