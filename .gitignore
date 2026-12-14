@@ -4,3 +4,5 @@ backups/
 *.log
 __pycache__/
 .DS_Store
+reference/approved-mods/_archives/
+reference/approved-mods/extracted/

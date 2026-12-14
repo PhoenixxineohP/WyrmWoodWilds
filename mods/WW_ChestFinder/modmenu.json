@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "id": "ChestFinder",
+  "name": "Chest Finder",
+  "author": "Maxxfilth",
+  "version": "1.0.0",
+  "runsOn": "yours",
+  "description": "Marks the world chests near you that you have not opened yet with a soft tint (the chest's own look stays visible). A light beam and a distance text are optional. The marks go once the chest is opened. Drawn on your own screen only.",
+  "settings": [
+    {
+      "type": "header",
+      "label": "Chest Finder"
+    },
+    {
+      "key": "Enabled",
+      "type": "toggle",
+      "label": "Enabled",
+      "default": true,
+      "tooltip": "Master switch. Off removes every chest mark."
+    },
+    {
+      "key": "Color",
+      "type": "choice",
+      "label": "Color",
+      "options": [
+        "Yellow",
+        "Cyan",
+        "Green",
+        "Pink",
+        "Orange",
+        "White"
+      ],
+      "default": "Cyan",
+      "tooltip": "One color for the tint, the light beam and the distance text."
+    },
+    {
+      "key": "RangeMeters",
+      "type": "slider",
+      "label": "Range",
+      "min": 10,
+      "max": 250,
+      "step": 10,
+      "decimals": 0,
+      "suffix": " m",
+      "default": 60,
+      "tooltip": "How close a chest must be before it is marked. A marked chest stays marked 3 m past this. The game only loads chests around you (a few hundred meters)."
+    },
+    {
+      "key": "MaxChests",
+      "type": "slider",
+      "label": "Most chests marked",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "decimals": 0,
+      "default": 10,
+      "tooltip": "How many chests are marked at once, nearest first."
+    },
+    {
+      "key": "MinTier",
+      "type": "slider",
+      "label": "Lowest chest tier",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "decimals": 0,
+      "default": 1,
+      "tooltip": "Only chests of this tier and up are marked. 1 marks every chest. The tier is read from the chest's name; a chest with no tier in its name is always marked."
+    },
+    {
+      "type": "toggle",
+      "key": "ColorByTier",
+      "label": "Color by chest tier",
+      "default": true,
+      "tooltip": "T1 white, T2 green, T3 cyan, T4 blue, T5 purple, T6 orange, T7 red, T8 gold. Off uses the single Color."
+    },
+    {
+      "type": "slider",
+      "key": "GlowBoost",
+      "label": "Glow brightness",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "tooltip": "Overlay brightness. Vanilla reference mod uses 4; 6 is brighter."
+    },
+    {
+      "type": "slider",
+      "key": "BeamBoost",
+      "label": "Beam brightness",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 5,
+      "tooltip": "Beam brightness. Reference mod uses 3."
+    },
+    {
+      "type": "header",
+      "label": "Extras"
+    },
+    {
+      "key": "Beam",
+      "type": "toggle",
+      "label": "Light beam",
+      "default": false,
+      "tooltip": "A tall beam of light over each marked chest, seen from far away. It hides when you are within 12 m."
+    },
+    {
+      "key": "Marker",
+      "type": "toggle",
+      "label": "Distance text",
+      "default": false,
+      "tooltip": "A floating text with the distance over each marked chest (\"Chest 23 m\"). It shows through walls."
+    },
+    {
+      "type": "header",
+      "label": "Advanced"
+    },
+    {
+      "key": "Verbose",
+      "type": "toggle",
+      "label": "Verbose log",
+      "default": false,
+      "tooltip": "Extra lines in UE4SS.log for troubleshooting."
+    }
+  ]
+}

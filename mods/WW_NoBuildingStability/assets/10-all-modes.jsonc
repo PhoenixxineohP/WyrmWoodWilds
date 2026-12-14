@@ -1,0 +1,9 @@
+// WyrmWoodWilds - expose the game's native "No Building Stability" setting in
+// every world, including existing worlds, matching the approved reference mod.
+// Once enabled in World Settings, the game itself removes the stability rule.
+{
+  "/Game/Gameplay/DifficultySettings/Player/DA_DifficultySetting_NoBuildingStability.DA_DifficultySetting_NoBuildingStability": {
+    "PlayerAdjustable": "EWorldSettingUserAdjustability::AllModes",
+    "bCanBeChangedAfterWorldCreation": true
+  }
+}

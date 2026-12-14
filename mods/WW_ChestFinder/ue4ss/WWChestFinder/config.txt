@@ -1,0 +1,46 @@
+# Chest Finder - settings
+#
+# Edit, then restart the game, or change them live in Esc > MODS (Mod Menu).
+# Lines starting with # are ignored.
+#
+# Marks the world chests and buried chests near you that you have not opened yet with a soft tint on the chest
+# (its own look stays visible under it). The marks go as soon as the chest is opened.
+# Everything is drawn on your own screen only. Nothing is saved and no item is added.
+
+# Master switch. false removes every mark.
+Enabled = true
+
+# The color of the tint, the beam and the text. Yellow, Cyan, Green, Pink, Orange or White.
+Color = Cyan
+
+# How close a chest must be before it is marked, in meters (10 to 250). A marked chest stays marked 3 m past it,
+# so it does not flicker. The game only loads chests around you (a few hundred meters), so a bigger range
+# does not reach the whole map.
+RangeMeters = 60
+
+# How many chests are marked at once (1 to 30), nearest first.
+MaxChests = 10
+
+# Lowest chest tier that is marked (1 to 8). 1 marks every chest. The tier is read from the chest's name;
+# a chest with no tier in its name is always marked.
+MinTier = 1
+
+# Beam: a tall beam of light over each marked chest, seen from far away. It hides when you are within 12 m.
+Beam = false
+
+# Marker: a floating "Chest 23 m" text over each marked chest. It shows through walls.
+Marker = false
+
+# Extra lines in UE4SS.log for troubleshooting.
+Verbose = false
+
+# --- WyrmWoodWilds additions ---
+# Use a different color per chest tier (T1 white, T2 green, T3 cyan, T4 blue,
+# T5 purple, T6 orange, T7 red, T8 gold). Chests without a tier use Color.
+ColorByTier = true
+
+# Overlay brightness. The original mod used 4; 6 is noticeably stronger.
+GlowBoost = 6.0
+
+# Beam brightness. The original mod used 3.
+BeamBoost = 5.0
